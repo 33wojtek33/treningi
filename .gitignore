@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Flet: dane developerskie (flet run) i wyniki budowania (flet build)
+.flet/
+build/
+
+# Edytory i system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Osobiste dane treningowe.
+# plan.json to domyślny plan i trafia do repozytorium; historia serii zostaje lokalnie.
+# Usuń tę linię, jeśli chcesz commitować progres (np. w prywatnym repo jako kopię zapasową).
+progres.json
