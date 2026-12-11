@@ -1,0 +1,105 @@
+{
+  "Poniedziałek": [
+    {
+      "typ": "silowe",
+      "nazwa": "rozpietki",
+      "powtorzenia": 12
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "plaska",
+      "powtorzenia": 8
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "skos",
+      "powtorzenia": 8
+    }
+  ],
+  "Wtorek": [
+    {
+      "typ": "silowe",
+      "nazwa": "podciagniecia",
+      "powtorzenia": 9
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "wiosla",
+      "powtorzenia": 10
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "odwrotne rozpietki maszyna",
+      "powtorzenia": 12
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "biceps hantle",
+      "powtorzenia": 10
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "biceps modlitewnik",
+      "powtorzenia": 10
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "brzuszki",
+      "powtorzenia": 20
+    }
+  ],
+  "Środa": [],
+  "Czwartek": [
+    {
+      "typ": "cardio",
+      "nazwa": "bierznia",
+      "minuty": 10
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "przysiady",
+      "powtorzenia": 8
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "martwy ciag",
+      "powtorzenia": 8
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "lydki",
+      "powtorzenia": 20
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "wyprosty",
+      "powtorzenia": 10
+    },
+    {
+      "typ": "silowe",
+      "nazwa": "odwrotne wyprosty",
+      "powtorzenia": 10
+    }
+  ],
+  "Piątek": [
+    {
+      "typ": "silowe",
+      "nazwa": "rozpietki",
+      "powtorzenia": 12
+    }
+  ],
+  "Sobota": [
+    {
+      "typ": "silowe",
+      "nazwa": "rozpiętki",
+      "powtorzenia": 12
+    }
+  ],
+  "Niedziela": [
+    {
+      "typ": "silowe",
+      "nazwa": "rozpietki",
+      "powtorzenia": 12
+    }
+  ]
+}
