@@ -60,6 +60,14 @@ def main(page: ft.Page):
     pole_powtorzen = ft.TextField(
         label="Powt.", width=90, keyboard_type=ft.KeyboardType.NUMBER
     )
+    pole_typu_cwiczenia = ft.Dropdown(
+        label="Typ ćwiczenia",
+        value="Silowe",
+        options=[
+            ft.dropdown.Option("Silowe","Silowe"),
+            ft.dropdown.Option("Kardio","Kardio"),
+        ],
+    )
     blad = ft.Text(color=ft.Colors.RED)
     przycisk_dodaj = ft.Button(content="Dodaj", icon=ft.Icons.ADD)
 
@@ -123,21 +131,39 @@ def main(page: ft.Page):
         odswiez()
 
     def dodaj():
-        nazwa = (pole_nazwy.value or "").strip()
+       nazwa = (pole_nazwy.value or "").strip()
+        typ = (pole_typu_cwiczenia.value or "").strip()
         powt = (pole_powtorzen.value or "").strip()
 
-        if not nazwa or not powt.isdigit() or int(powt) <= 0:
-            blad.value = "Podaj nazwę i liczbę powtórzeń większą od zera."
+        if not nazwa:
+            blad.value = "Podaj nazwę ćwiczenia"
+            page.update()
+            return
+        
+        if not powt.isdigit() or int(powt) <= 0:
+            blad.value = "Podaj liczbę powtórzeń większą od zera."
+            page.update()
+            return
+        
+        if typ not in ("Silowe", "Kardio"):
+            blad.value = "Podaj poprawny typ ćwiczenia."
             page.update()
             return
 
+        if typ == "Silowe":
+            cwiczenie = CwiczenieSilowe(nazwa, int(powt))
+        else:
+            cwiczenie = CwiczenieCardio(nazwa, int(powt))
+        
+
         blad.value = ""
-        plan.treningi[dzien_tygodnia()].dodaj_cwiczenie(CwiczenieSilowe(nazwa, int(powt)))
+        plan.treningi[dzien_tygodnia()].dodaj_cwiczenie(cwiczenie)
         plan.zapisz(PLIK_PLANU)
         pole_nazwy.value = ""
         pole_powtorzen.value = ""
+        pole_typu_cwiczenia.value = "Silowe"
+        pole_powtorzen.label = "Powt."
         odswiez()
-
     def usun(numer):
         plan.treningi[dzien_tygodnia()].usun_cwiczenie(numer)
         plan.zapisz(PLIK_PLANU)
@@ -226,7 +252,7 @@ def main(page: ft.Page):
                     przycisk_daty,
                     lista,
                     ft.Divider(),
-                    ft.Row([pole_nazwy, pole_powtorzen]),
+                    ft.Row([pole_typu_cwiczenia,pole_nazwy, pole_powtorzen]),
                     blad,
                     przycisk_dodaj,
                 ],
