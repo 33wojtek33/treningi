@@ -197,7 +197,7 @@ def main(page: ft.Page):
                 wykres = ft.Image(src=wykres_png(cwiczenie.nazwa, historia), width=560)
             except ImportError:
                 wykres = ft.Text(
-                    "Do wykresu potrzebna jest biblioteka matplotlib: pip install matplotlib",
+                    "Nie udane wczytanie wykresu",
                     color=ft.Colors.RED,
                 )
             najlepsza = dziennik.najlepsza_seria(cwiczenie.nazwa)
