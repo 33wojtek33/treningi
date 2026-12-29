@@ -11,6 +11,18 @@ def oblicz_wiek(data_urodzenia: date, na_dzien: date | None = None) -> int:
         wiek -= 1
     return wiek
 
+def _na_liczbe(tekst: str, nazwa: str, minimum: float, maksimum: float, jednostka: str) -> float | None:
+    tekst = tekst.strip().replace(",", ".")
+    if not tekst:
+        return None
+    try:
+        wartosc = float(tekst)
+    except ValueError:
+        raise ValueError(f"{nazwa} musi być liczbą (np. 72,5).") from None
+    if not (minimum <= wartosc <= maksimum):
+        raise ValueError(f"{nazwa} musi być w zakresie {minimum:g}–{maksimum:g} {jednostka}.")
+    return wartosc
+    
 class Dane:
 
     imie: str = ""
@@ -31,6 +43,27 @@ class Dane:
         for pole in fields(self):
             setattr(self, pole.name, getattr(inne, pole.name))
 
+    @classmethod
+    def z_formularza(
+        cls,
+        imie: str,
+        nazwisko: str,
+        data_urodzenia: date | None,
+        waga: str,
+        wzrost: str,
+    ) -> "Dane":
+        """Tworzy Dane z tego, co wpisano w formularzu.
+        Przy błędnych danych zgłasza ValueError z komunikatem po polsku."""
+        if data_urodzenia is not None and not (date(1900, 1, 1) <= data_urodzenia <= date.today()):
+            raise ValueError("Data urodzenia musi być z przeszłości (nie wcześniej niż 1900 r.).")
+        return cls(
+            imie=imie.strip(),
+            nazwisko=nazwisko.strip(),
+            data_urodzenia=data_urodzenia,
+            waga_kg=_na_liczbe(waga, "Waga", 20, 400, "kg"),
+            wzrost_cm=_na_liczbe(wzrost, "Wzrost", 50, 260, "cm"),
+        )
+        
     def to_dict(self) -> dict:
         return {
             "imie": self.imie,
@@ -50,3 +83,12 @@ class Dane:
             waga_kg=dane.get("waga_kg"),
             wzrost_cm=dane.get("wzrost_cm"),
         )
+        def zapisz(self, sciezka: str | Path) -> None:
+        Path(sciezka).write_text(json.dumps(self.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+
+    @classmethod
+    def wczytaj(cls, sciezka: str | Path) -> "Dane":
+        p = Path(sciezka)
+        if not p.exists():
+            return cls()  # pierwszy start: puste dane
+        return cls.from_dict(json.loads(p.read_text(encoding="utf-8")))
